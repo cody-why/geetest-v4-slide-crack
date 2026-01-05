@@ -84,6 +84,10 @@ Bm1Zzu+l8nSOqAurgQIDAQAB
             print(img_file_name, "not in database")
             # 别问为什么表达式这么诡异，问就是excel拟合出来的
             left_pos = int(self.detect(content)[0]*0.9862-11.317)
+            # 写入数据库
+            database[img_hash] = left_pos
+            with open("data.json", "w") as f:
+                json.dump(database, f)
         e = {
             "setLeft": left_pos,
             "passtime": 1028,
@@ -119,9 +123,10 @@ Bm1Zzu+l8nSOqAurgQIDAQAB
                 "sc": 0
             }
         }
+        
         w = self.aes_encrypt(json.dumps(e, separators=(',', ':'))) + self.enc_key
         params["w"] = w
-        # print(params)
+        # print(w)
         res = self.httpx_session.get(url, params=params).text[22:-1]
         return json.loads(res)
 
