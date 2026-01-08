@@ -1,0 +1,45 @@
+## 基础配置
+@baseUrl = http://localhost:29997
+@contentType = application/json
+
+### 健康检查
+GET {{baseUrl}}/health
+
+### 根路径
+GET {{baseUrl}}/
+
+### Geetest 滑块验证码破解
+POST {{baseUrl}}/crack
+Content-Type: {{contentType}}
+
+{
+  "captcha_id": "your_captcha_id_here",
+  "gcaptcha4_url": "https://static.geetest.com/v4/static/v1.8.5-5cf237/js/gcaptcha4.js"
+}
+
+
+### Cloudflare 挑战求解 - 完整参数
+POST {{baseUrl}}/cloudflare
+Content-Type: {{contentType}}
+
+{
+  "url": "https://example.com",
+  "timeout": 60,
+  "headless": true,
+  "all_cookies": false,
+  "disable_http2": false,
+  "disable_http3": false
+}
+
+
+### Cloudflare 挑战求解
+POST {{baseUrl}}/cloudflare
+Content-Type: {{contentType}}
+
+{
+  "url": "https://jj14t5com.com/",
+//   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+  "all_cookies": true,
+  "timeout": 60
+}
+
